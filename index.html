@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MAIK – The Best Profession (Prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-name">MAIK <span class="tag">The Best Profession</span></div>
+      </div>
+      <div class="controls">
+        <button id="langToggle" class="btn small">EN</button>
+        <a class="btn primary" id="startBtn">Rozpocznij naukę</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="hero">
+      <div class="hero-left">
+        <h1 class="title" data-pl="Zostań dekarzem — kurs praktyczny" data-en="Become a Roofer — Practical Course">Zostań dekarzem — kurs praktyczny</h1>
+        <p class="lead" data-pl="Kompleksowy kurs PL/EN: MAIK START, PRO i BIZ" data-en="Comprehensive PL/EN course: MAIK START, PRO and BIZ">Kompleksowy kurs PL/EN: MAIK START, PRO i BIZ</p>
+        <div class="cta-row">
+          <button class="btn primary" onclick="openTrack('start')" data-pl="Zobacz START" data-en="View START">Zobacz START</button>
+          <button class="btn" onclick="openTrack('pro')" data-pl="Zobacz PRO" data-en="View PRO">Zobacz PRO</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="mock-hero"> <!-- placeholder illustration -->
+          <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="140" rx="8" fill="#f4f6f8"/>
+            <g transform="translate(10,10)">
+              <rect x="0" y="40" width="180" height="20" rx="3" fill="#2f3a46"/>
+              <rect x="20" y="0" width="140" height="100" rx="4" fill="#dfe7ea"/>
+              <rect x="30" y="10" width="120" height="6" rx="3" fill="#2f3a46"/>
+              <rect x="30" y="22" width="80" height="6" rx="3" fill="#2f3a46"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracks">
+      <h2 data-pl="Ścieżki kursu" data-en="Course tracks">Ścieżki kursu</h2>
+      <div class="track-grid">
+        <article class="card" id="card-start">
+          <h3>MAIK START</h3>
+          <p data-pl="Podstawy zawodu, BHP, narzędzia, pierwsze montaże" data-en="Basics, safety, tools, first installations">Podstawy zawodu, BHP, narzędzia, pierwsze montaże</p>
+          <div class="card-actions">
+            <button class="btn" onclick="openTrack('start')" data-pl="Zobacz program" data-en="See syllabus">Zobacz program</button>
+            <button class="btn ghost" onclick="openLesson('start','lesson1')" data-pl="Otwórz demo lekcji" data-en="Open demo lesson">Otwórz demo lekcji</button>
+          </div>
+        </article>
+
+        <article class="card" id="card-pro">
+          <h3>MAIK PRO</h3>
+          <p data-pl="Zaawansowane techniki, dachy skomplikowane, PV" data-en="Advanced techniques, complex roofs, PV">Zaawansowane techniki, dachy skomplikowane, PV</p>
+          <div class="card-actions">
+            <button class="btn" onclick="openTrack('pro')" data-pl="Zobacz program" data-en="See syllabus">Zobacz program</button>
+            <button class="btn ghost" onclick="openLesson('pro','lesson1')" data-pl="Otwórz demo lekcji" data-en="Open demo lesson">Otwórz demo lekcji</button>
+          </div>
+        </article>
+
+        <article class="card" id="card-biz">
+          <h3>MAIK BIZ</h3>
+          <p data-pl="Zarządzanie ekipą, kosztorysy, sprzedaż usług" data-en="Team management, costing, sales">Zarządzanie ekipą, kosztorysy, sprzedaż usług</p>
+          <div class="card-actions">
+            <button class="btn" onclick="openTrack('biz')" data-pl="Zobacz ofertę B2B" data-en="See B2B offer">Zobacz ofertę B2B</button>
+            <button class="btn ghost" onclick="openLesson('biz','lesson1')" data-pl="Otwórz demo lekcji" data-en="Open demo lesson">Otwórz demo lekcji</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2 data-pl="Dlaczego MAIK?" data-en="Why MAIK?">Dlaczego MAIK?</h2>
+      <ul class="features-list">
+        <li data-pl="Praktyczne wideo prowadzone przez instruktorów" data-en="Practical videos taught by instructors">Praktyczne wideo prowadzone przez instruktorów</li>
+        <li data-pl="Materiały do pobrania i checklisty" data-en="Downloadable materials and checklists">Materiały do pobrania i checklisty</li>
+        <li data-pl="Certyfikat ukończenia" data-en="Certificate of completion">Certyfikat ukończenia</li>
+        <li data-pl="Wsparcie i społeczność" data-en="Support & community">Wsparcie i społeczność</li>
+      </ul>
+    </section>
+
+    <section class="demo-quiz">
+      <h2 data-pl="Demo quiz" data-en="Demo quiz">Demo quiz</h2>
+      <div class="quiz" id="quiz">
+        <div class="q" id="q1">
+          <div class="q-title" data-pl="1. Co jest elementem konstrukcji dachu?" data-en="1. Which of these is part of the roof structure?">1. Co jest elementem konstrukcji dachu?</div>
+          <div class="q-opts">
+            <label><input type="radio" name="q1" value="a"> <span data-pl="Łata" data-en="Latte/latte?">Łata</span></label>
+            <label><input type="radio" name="q1" value="b"> <span data-pl="Rynna" data-en="Gutter">Rynna</span></label>
+            <label><input type="radio" name="q1" value="c"> <span data-pl="Blacha dekoracyjna" data-en="Decorative sheet">Blacha dekoracyjna</span></label>
+          </div>
+        </div>
+        <div class="q-actions">
+          <button class="btn" onclick="submitQuiz()" data-pl="Sprawdź odpowiedź" data-en="Check answer">Sprawdź odpowiedź</button>
+          <div id="quizResult" class="quiz-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-cta">
+      <div class="cta-inner">
+        <h3 data-pl="Gotowy zacząć?" data-en="Ready to start?">Gotowy zacząć?</h3>
+        <p data-pl="Uruchom MAIK START lub skontaktuj się w sprawie wersji firmowej." data-en="Launch MAIK START or contact us for corporate plans.">Uruchom MAIK START lub skontaktuj się w sprawie wersji firmowej.</p>
+        <div class="cta-row">
+          <button class="btn primary" onclick="openTrack('start')" data-pl="Zacznij MAIK START" data-en="Start MAIK START">Zacznij MAIK START</button>
+          <a class="btn" href="#" onclick="alert('Kontakt: kontakt@maik.example');return false;" data-pl="Kontakt B2B" data-en="B2B contact">Kontakt B2B</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lesson modal -->
+  <div id="lessonModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeLesson()">✕</button>
+      <h3 id="lessonTitle">Demo lekcja</h3>
+      <div class="video-placeholder">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="120" fill="#dfe7ea"/><polygon points="70,40 140,60 70,80" fill="#2f3a46"/></svg>
+      </div>
+      <p id="lessonText">Tutaj znajdzie się demo lekcji - wideo, opis i materiały do pobrania.</p>
+      <div class="modal-actions">
+        <button class="btn primary" onclick="startQuiz()">Przejdź do quizu</button>
+        <button class="btn ghost" onclick="closeLesson()">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
